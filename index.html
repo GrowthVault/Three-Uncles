@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Uncles BSD — Dim Sum &amp; Hong Kong Kitchen</title>
+<meta name="description" content="Three Uncles BSD City — kedai makan Hong Kong halal dengan dim sum, mie, dan nasi favorit. Reservasi meja sekarang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Zhi+Mang+Xing&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3ECD9;
+    --paper-white:#FFFDF6;
+    --ink:#241F17;
+    --ink-soft:#5C5346;
+    --jade:#1F4438;
+    --jade-dark:#152F27;
+    --chop:#B7382A;
+    --chop-dark:#8F2B20;
+    --gold:#C89B3C;
+    --line: rgba(36,31,23,0.14);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Big Shoulders Display', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin:0;
+    line-height:0.95;
+    color:var(--jade-dark);
+  }
+  .brush{
+    font-family:'Zhi Mang Xing', cursive;
+    text-transform:none;
+    letter-spacing:0;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+  section{position:relative;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--chop);
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px;height:1px;background:var(--chop);
+    display:inline-block;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:2px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn-chop{
+    background:var(--chop);
+    color:var(--paper-white);
+    box-shadow:3px 3px 0 var(--chop-dark);
+  }
+  .btn-chop:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--chop-dark);}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--jade-dark);
+    color:var(--jade-dark);
+  }
+  .btn-ghost:hover{background:var(--jade-dark);color:var(--paper-white);}
+  .btn-gold{
+    background:var(--gold);
+    color:var(--jade-dark);
+    box-shadow:3px 3px 0 var(--jade-dark);
+  }
+  .btn-gold:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--jade-dark);}
+
+  /* ---------- perforated divider ---------- */
+  .perf{
+    height:14px;
+    background-image: radial-gradient(circle, var(--paper) 3.5px, transparent 3.6px);
+    background-size: 22px 14px;
+    background-position: center;
+  }
+  .perf.on-jade{background-color:var(--jade-dark);background-image: radial-gradient(circle, var(--paper) 3.5px, transparent 3.6px);}
+  .perf.on-paper{background-color:var(--paper-white);}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .25s ease, background .25s ease;
+  }
+  header.scrolled{box-shadow:0 6px 18px rgba(21,47,39,0.12); background:var(--paper-white);}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px; max-width:1140px; margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--jade-dark);}
+  .logo .stamp{
+    width:38px;height:38px;border-radius:50%;
+    border:2px solid var(--chop);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--chop); font-family:'Zhi Mang Xing',cursive; font-size:20px;
+    flex:none;
+  }
+  .logo-text{display:flex;flex-direction:column;line-height:1;}
+  .logo-text b{font-family:'Big Shoulders Display';font-weight:900;font-size:18px;letter-spacing:0.03em;}
+  .logo-text span{font-family:'JetBrains Mono';font-size:9px;letter-spacing:0.16em;color:var(--ink-soft);margin-top:3px;}
+  nav.links{display:flex;gap:26px;align-items:center;}
+  nav.links a{
+    text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;
+    position:relative; padding-bottom:3px;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--chop);
+    transition:width .2s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--jade-dark);margin:5px 0;}
+
+  @media(max-width:860px){
+    nav.links{
+      position:fixed; inset:64px 0 0 0; background:var(--paper-white);
+      flex-direction:column; padding:32px 24px; gap:22px; align-items:flex-start;
+      transform:translateY(-110%); transition:transform .3s ease; z-index:40;
+      border-top:1px solid var(--line);
+    }
+    nav.links.open{transform:translateY(0);}
+    nav.links a{font-size:20px;}
+    .menu-toggle{display:block;}
+    .nav-cta .btn span.long{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(200,155,60,0.16), transparent 55%),
+      linear-gradient(180deg, var(--jade-dark) 0%, var(--jade) 100%);
+    color:var(--paper-white);
+    padding:76px 0 0;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+    padding-bottom:64px;
+  }
+  .badges-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+  .badge{
+    font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.08em;
+    border:1px solid rgba(243,236,217,0.4);
+    padding:6px 11px;border-radius:20px;
+    display:inline-flex;align-items:center;gap:6px;color:var(--paper);
+  }
+  .badge b{color:var(--gold);}
+  .hero h1{
+    font-size:clamp(48px,7.4vw,88px);
+    color:var(--paper-white);
+    font-weight:900;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--gold);
+  }
+  .hero .sub{
+    margin-top:20px;max-width:460px;color:rgba(243,236,217,0.86);font-size:16.5px;
+  }
+  .hero-ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+
+  .ticket{
+    background:var(--paper-white);
+    color:var(--ink);
+    border-radius:2px;
+    padding:26px 24px 22px;
+    position:relative;
+    box-shadow:0 24px 48px rgba(0,0,0,0.32);
+    transform:rotate(2.2deg);
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; width:20px;height:20px; background:var(--jade-dark);
+    border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{left:-10px;}
+  .ticket::after{right:-10px;}
+  .ticket-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px dashed var(--line); padding-bottom:10px;margin-bottom:12px;
+  }
+  .ticket-head span{font-family:'JetBrains Mono';font-size:11px;color:var(--ink-soft);}
+  .ticket-title{font-family:'Zhi Mang Xing';font-size:30px;color:var(--chop);}
+  .ticket ul{list-style:none;padding:0;margin:0;}
+  .ticket li{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 0;border-bottom:1px dotted var(--line);
+    font-size:14.5px;
+  }
+  .ticket li:last-child{border-bottom:none;}
+  .chk{
+    width:16px;height:16px;border:1.5px solid var(--jade); border-radius:2px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .chk.on{background:var(--jade);position:relative;}
+  .chk.on::after{content:"✓";color:#fff;font-size:11px;line-height:1;}
+  .ticket li .name{flex:1;}
+  .ticket li .price{font-family:'JetBrains Mono';font-size:13px;color:var(--chop);}
+  .ticket-foot{
+    margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);
+    display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:12px;color:var(--ink-soft);
+  }
+
+  @media(max-width:860px){
+    .hero-inner{grid-template-columns:1fr;padding-top:8px;}
+    .ticket{transform:rotate(0);justify-self:center;max-width:380px;}
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .sec-head{max-width:640px;margin-bottom:48px;}
+  .sec-head h2{font-size:clamp(34px,4.6vw,52px);margin-top:10px;}
+  .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:15.5px;}
+  section.pad{padding:88px 0;}
+
+  /* ---------- TENTANG ---------- */
+  .about{background:var(--paper-white);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .about-photo{
+    aspect-ratio:4/5;background-size:cover;background-position:center;border-radius:2px;
+    position:relative; box-shadow:0 20px 40px rgba(21,47,39,0.18);
+  }
+  .about-photo .tag{
+    position:absolute;bottom:-18px;left:-18px;background:var(--jade-dark);color:var(--paper-white);
+    padding:14px 18px;font-family:'JetBrains Mono';font-size:12px;line-height:1.5;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);
+  }
+  .about-photo .tag b{display:block;font-family:'Big Shoulders Display';font-size:26px;color:var(--gold);font-weight:700;}
+  .about-text p{color:var(--ink-soft);margin:16px 0;font-size:15.5px;}
+  .stat-row{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap;}
+  .stat b{display:block;font-family:'Big Shoulders Display';font-size:38px;color:var(--chop);font-weight:900;}
+  .stat span{font-family:'JetBrains Mono';font-size:11px;color:var(--ink-soft);letter-spacing:0.05em;}
+
+  /* ---------- MENU (order chit) ---------- */
+  .menu-sec{background:var(--jade-dark);color:var(--paper);}
+  .menu-sec .eyebrow{color:var(--gold);}
+  .menu-sec .eyebrow::before{background:var(--gold);}
+  .menu-sec .sec-head h2{color:var(--paper-white);}
+  .menu-sec .sec-head p{color:rgba(243,236,217,0.72);}
+
+  .menu-tabs{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+  .menu-tab{
+    font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.05em;text-transform:uppercase;
+    padding:9px 16px;border:1px solid rgba(243,236,217,0.35);border-radius:20px;
+    background:transparent;color:rgba(243,236,217,0.8);cursor:pointer;transition:all .2s ease;
+  }
+  .menu-tab.active, .menu-tab:hover{background:var(--gold);color:var(--jade-dark);border-color:var(--gold);}
+
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .menu-cat{display:none;}
+  .menu-cat.active{display:contents;}
+  .dish-card{
+    background:var(--paper-white); color:var(--ink); border-radius:2px;overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .dish-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(0,0,0,0.35);}
+  .dish-photo{height:170px;background-size:cover;background-position:center;position:relative;}
+  .dish-photo .fav{
+    position:absolute;top:10px;right:10px;background:var(--chop);color:#fff;
+    font-family:'JetBrains Mono';font-size:10px;letter-spacing:0.06em;padding:4px 8px;border-radius:12px;
+  }
+  .dish-body{padding:16px 18px 18px;}
+  .dish-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .dish-row h4{font-family:'Work Sans';font-weight:700;font-size:15.5px;color:var(--ink);text-transform:none;line-height:1.3;}
+  .dish-cn{font-family:'Zhi Mang Xing';font-size:18px;color:var(--chop);display:block;margin-top:2px;}
+  .dish-price{font-family:'JetBrains Mono';font-weight:700;font-size:14px;color:var(--jade);white-space:nowrap;}
+  .dish-note{font-size:12.5px;color:var(--ink-soft);margin-top:8px;}
+
+  @media(max-width:900px){.menu-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.menu-grid{grid-template-columns:1fr;}}
+
+  .menu-bottom-cta{
+    margin-top:44px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;
+    border-top:1px dashed rgba(243,236,217,0.3); padding-top:28px;
+  }
+  .delivery-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .delivery-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono';font-size:12px;font-weight:700;letter-spacing:0.04em;
+    padding:11px 18px;border-radius:2px;text-decoration:none;
+    background:rgba(243,236,217,0.08); border:1px solid rgba(243,236,217,0.3); color:var(--paper);
+    transition:background .2s ease;
+  }
+  .delivery-btn:hover{background:rgba(243,236,217,0.18);}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--paper);}
+  .gal-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:12px;
+  }
+  .gal-item{
+    background-size:cover;background-position:center;border-radius:2px;position:relative;overflow:hidden;
+    cursor:pointer;
+  }
+  .gal-item::after{
+    content:attr(data-label);
+    position:absolute;left:0;right:0;bottom:0;padding:10px 12px;
+    background:linear-gradient(180deg, transparent, rgba(21,47,39,0.85));
+    color:var(--paper-white);font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.03em;
+    opacity:0;transform:translateY(8px);transition:all .25s ease;
+  }
+  .gal-item:hover::after{opacity:1;transform:translateY(0);}
+  .gal-item:hover{box-shadow:0 0 0 3px var(--gold) inset;}
+  .g1{grid-column:span 2;grid-row:span 2;}
+  .g4{grid-column:span 2;}
+  @media(max-width:760px){
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px;}
+    .g1{grid-column:span 2;grid-row:span 1;}
+  }
+
+  /* ---------- TESTIMONI ---------- */
+  .testi{background:var(--paper-white);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{
+    border:1px solid var(--line);padding:26px 22px;position:relative;background:var(--paper);
+  }
+  .testi-card .quote-mark{
+    font-family:'Zhi Mang Xing';font-size:46px;color:var(--gold);line-height:1;display:block;margin-bottom:6px;
+  }
+  .testi-card p{font-size:14.5px;color:var(--ink);}
+  .testi-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);}
+  .testi-name{font-weight:700;font-size:13.5px;}
+  .testi-src{font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink-soft);}
+  .stars{color:var(--chop);font-size:13px;letter-spacing:2px;}
+  @media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+
+  /* ---------- RESERVASI ---------- */
+  .reserve{
+    background:
+      linear-gradient(180deg, var(--jade) 0%, var(--jade-dark) 100%);
+    color:var(--paper-white);
+  }
+  .reserve-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .reserve h2{color:var(--paper-white);font-size:clamp(32px,4.4vw,50px);}
+  .reserve p.lead{color:rgba(243,236,217,0.8);margin-top:16px;max-width:440px;font-size:15.5px;}
+  .reserve-points{list-style:none;padding:0;margin:26px 0 0;}
+  .reserve-points li{
+    display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:14px;color:rgba(243,236,217,0.9);
+  }
+  .reserve-points li .num{
+    font-family:'JetBrains Mono';color:var(--gold);font-weight:700;font-size:13px;flex:none;width:22px;
+  }
+  .reserve-ticket{
+    background:var(--paper-white);color:var(--ink);padding:30px 28px;border-radius:2px;
+    box-shadow:0 26px 56px rgba(0,0,0,0.35);
+  }
+  .reserve-ticket h3{font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.1em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:18px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12px;font-family:'JetBrains Mono';color:var(--ink-soft);margin-bottom:6px;letter-spacing:0.03em;}
+  .field input, .field select{
+    width:100%;border:none;border-bottom:1.5px solid var(--line);background:transparent;
+    padding:9px 2px;font-family:'Work Sans';font-size:14.5px;color:var(--ink);outline:none;
+  }
+  .field input:focus, .field select:focus{border-color:var(--chop);}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .reserve-ticket .btn{width:100%;justify-content:center;margin-top:8px;}
+  @media(max-width:860px){.reserve-grid{grid-template-columns:1fr;}}
+
+  /* ---------- LOKASI ---------- */
+  .location{background:var(--paper);}
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+  .loc-card{
+    background:var(--paper-white);border:1px solid var(--line);padding:28px;
+  }
+  .loc-card h3{font-family:'Big Shoulders Display';font-size:20px;color:var(--jade-dark);margin-bottom:14px;font-weight:700;}
+  .hours-table{width:100%;border-collapse:collapse;font-size:14px;}
+  .hours-table td{padding:8px 0;border-bottom:1px dotted var(--line);}
+  .hours-table td:last-child{text-align:right;font-family:'JetBrains Mono';font-size:13px;}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono';font-size:12px;font-weight:700;
+    padding:7px 13px;border-radius:20px;margin-top:16px;
+  }
+  .status-pill.open{background:rgba(31,68,56,0.12);color:var(--jade);}
+  .status-pill.closed{background:rgba(183,56,42,0.12);color:var(--chop);}
+  .status-pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+  .contact-list{list-style:none;padding:0;margin:18px 0 0;}
+  .contact-list li{display:flex;gap:12px;padding:9px 0;font-size:14px;border-bottom:1px dotted var(--line);}
+  .contact-list li:last-child{border:none;}
+  .contact-list a{text-decoration:none;color:var(--jade);font-weight:600;}
+  .map-frame{width:100%;height:100%;min-height:360px;border:0;border-radius:2px;filter:sepia(8%) saturate(1.05);}
+
+  footer{background:var(--jade-dark);color:rgba(243,236,217,0.65);padding:40px 0;}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;}
+  .foot-inner .logo-text b{color:var(--paper-white);}
+  .foot-inner .logo-text span{color:rgba(243,236,217,0.5);}
+
+  .wa-float{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    background:var(--chop);color:#fff;width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,0.3);
+    text-decoration:none; transition:transform .2s ease;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav">
+    <a href="#top" class="logo">
+      <span class="stamp">叔</span>
+      <span class="logo-text"><b>THREE UNCLES</b><span>BSD CITY · HK KITCHEN</span></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#tentang">Tentang</a>
+      <a href="#menu">Menu</a>
+      <a href="#suasana">Suasana</a>
+      <a href="#testimoni">Ulasan</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-chop" href="https://wa.me/6281234567890?text=Halo%20Three%20Uncles%20BSD%2C%20saya%20ingin%20reservasi%20meja" target="_blank" rel="noopener">
+        <span class="long">Reservasi</span> WA
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="badges-row">
+        <span class="badge">✓ <b>100% Halal</b></span>
+        <span class="badge">★ <b>4.5</b>/5 · 550+ ulasan</span>
+        <span class="badge">Parkir <b>Luas</b></span>
+      </div>
+      <h1>Yum cha,<br>ala <em>tiga paman.</em></h1>
+      <p class="sub">Dim sum ditutup tudung bambu, mie diguyur kuah panas, nasi goreng Yang Chow yang bikin balik lagi — semua khas dapur Hong Kong, disajikan halal di BSD City.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-gold">Lihat Menu Unggulan</a>
+        <a href="#reservasi" class="btn btn-ghost" style="border-color:rgba(243,236,217,0.5);color:var(--paper-white);">Booking Meja</a>
+      </div>
+    </div>
+    <div class="ticket reveal" id="heroTicket">
+      <div class="ticket-head">
+        <span class="ticket-title brush">點心紙</span>
+        <span>NO. 0328 · MEJA —</span>
+      </div>
+      <ul>
+        <li><span class="chk on"></span><span class="name">Siew Mai Udang &amp; Ayam</span><span class="price">Rp 32K</span></li>
+        <li><span class="chk on"></span><span class="name">Crispy Shrimp Ball</span><span class="price">Rp 33K</span></li>
+        <li><span class="chk"></span><span class="name">Xiao Long Bao</span><span class="price">Rp 38K</span></li>
+        <li><span class="chk on"></span><span class="name">Yang Chow Fried Rice</span><span class="price">Rp 48K</span></li>
+        <li><span class="chk"></span><span class="name">General Wong's Chicken</span><span class="price">Rp 55K</span></li>
+      </ul>
+      <div class="ticket-foot"><span>THREE UNCLES BSD</span><span>terima kasih 谢谢</span></div>
+    </div>
+  </div>
+</section>
+<div class="perf on-jade"></div>
+
+<section class="about pad" id="tentang">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal" style="background-image:url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=80');">
+      <div class="tag"><b>Est. 2022</b>Kopitiam blue &amp; white,<br>gaya jalanan Hong Kong</div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Konsep</span>
+      <h2 style="margin-top:10px;font-size:clamp(30px,4vw,44px);">Dapur Hong Kong,<br>rasa untuk semua.</h2>
+      <p>Three Uncles lahir dari obrolan tiga sahabat yang rindu suasana kedai kopitiam Hong Kong — meja marmer, teh yang terus diisi ulang, dan dim sum yang datang beruntun dari dapur. Di BSD City, konsep itu dihadirkan dengan sertifikasi halal penuh, tanpa mengorbankan wok hei dan bumbu aslinya.</p>
+      <p>Dari siomay udang yang kenyal, mie chasiu dengan kuah kaldu 8 jam, sampai nasi goreng Yang Chow yang jadi menu wajib — semua dimasak segar setiap hari, disajikan cepat meski restoran sedang penuh.</p>
+      <div class="stat-row">
+        <div class="stat"><b>4.5<span style="font-size:20px;">/5</span></b><span>RATING GOOGLE</span></div>
+        <div class="stat"><b>550+</b><span>ULASAN PENGUNJUNG</span></div>
+        <div class="stat"><b>40+</b><span>MENU DIM SUM &amp; HIDANGAN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec pad" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Menu Unggulan</span>
+      <h2>Isi kertas pesanan Anda.</h2>
+      <p>Menu paling dicari tamu Three Uncles BSD — dari basket dim sum sampai comfort food sepiring penuh. Harga dapat berubah sewaktu-waktu.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-cat="dimsum">Dim Sum</button>
+      <button class="menu-tab" data-cat="mienasi">Mie &amp; Nasi</button>
+      <button class="menu-tab" data-cat="hidangan">Hidangan Utama</button>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-cat active" data-cat="dimsum">
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1496412705862-e0088f16f791?w=600&q=80');"><span class="fav">FAVORIT</span></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Siew Mai Udang &amp; Ayam<span class="dish-cn brush">燒賣</span></h4><span class="dish-price">32K</span></div>
+            <p class="dish-note">Isian udang &amp; ayam cincang, dikukus dalam basket bambu — porsi 3 pcs.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Crispy Shrimp Ball<span class="dish-cn brush">脆皮蝦球</span></h4><span class="dish-price">33K</span></div>
+            <p class="dish-note">Bola udang gurih berbalut roti goreng renyah, sedap dicocol chili oil.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80');"><span class="fav">FAVORIT</span></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Xiao Long Bao<span class="dish-cn brush">小籠包</span></h4><span class="dish-price">38K</span></div>
+            <p class="dish-note">Pangsit kuah khas Shanghai, kulit tipis dengan kaldu hangat di dalamnya.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Cha Siu Bao<span class="dish-cn brush">叉燒包</span></h4><span class="dish-price">29K</span></div>
+            <p class="dish-note">Bakpao kukus lembut berisi char siu manis gurih.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Ceker Ayam Saus Tauco<span class="dish-cn brush">豉汁鳳爪</span></h4><span class="dish-price">27K</span></div>
+            <p class="dish-note">Empuk, pedas gurih, dimasak lama dengan saus tauco hitam.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Xue Shan Bao<span class="dish-cn brush">雪山包</span></h4><span class="dish-price">30K</span></div>
+            <p class="dish-note">Bakpao kukus dengan puncak renyah manis, isi custard telur asin.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-cat" data-cat="mienasi">
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80');"><span class="fav">FAVORIT</span></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Yang Chow Fried Rice<span class="dish-cn brush">揚州炒飯</span></h4><span class="dish-price">48K</span></div>
+            <p class="dish-note">Nasi goreng klasik dengan udang, char siu, dan telur — wok hei kuat.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80');"><span class="fav">FAVORIT</span></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Mie Chasiu Kuah<span class="dish-cn brush">叉燒麵</span></h4><span class="dish-price">45K</span></div>
+            <p class="dish-note">Mie telur tipis dengan irisan char siu &amp; kuah kaldu 8 jam.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>HK Claypot Beef Rice<span class="dish-cn brush">窩貼牛肉飯</span></h4><span class="dish-price">58K</span></div>
+            <p class="dish-note">Nasi periuk tanah liat, daging sapi empuk dengan saus tiram karamel.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Crab Bee Hoon<span class="dish-cn brush">蟹肉米粉</span></h4><span class="dish-price">62K</span></div>
+            <p class="dish-note">Bihun ditumis kering dengan telur, jamur, dan potongan kepiting.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1585937421612-70a008356c36?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Chicken Congee<span class="dish-cn brush">雞肉粥</span></h4><span class="dish-price">36K</span></div>
+            <p class="dish-note">Bubur ayam lembut, cocok jadi comfort food kapan saja.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-cat" data-cat="hidangan">
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1598515213692-5f252fc7c73c?w=600&q=80');"><span class="fav">FAVORIT</span></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>General Wong's Chicken<span class="dish-cn brush">左宗雞</span></h4><span class="dish-price">55K</span></div>
+            <p class="dish-note">Ayam goreng renyah berbalut saus manis pedas ala Hong Kong.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Steamed Crystal Chicken<span class="dish-cn brush">水晶雞</span></h4><span class="dish-price">62K</span></div>
+            <p class="dish-note">Ayam kukus dengan kulit kenyal khas, disajikan dengan saus jahe.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>King Soya Steamed Grouper<span class="dish-cn brush">豉油蒸石斑</span></h4><span class="dish-price">88K</span></div>
+            <p class="dish-note">Ikan kerapu kukus, disiram kecap asin manis &amp; daun bawang.</p>
+          </div>
+        </div>
+        <div class="dish-card reveal">
+          <div class="dish-photo" style="background-image:url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80');"></div>
+          <div class="dish-body">
+            <div class="dish-row"><h4>Pak Choy Saus Tiram<span class="dish-cn brush">蠔油白菜</span></h4><span class="dish-price">28K</span></div>
+            <p class="dish-note">Sayur hijau segar ditumis cepat, pilihan pelengkap yang ringan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-bottom-cta">
+      <div>
+        <span class="eyebrow" style="color:var(--gold);">Order Antar</span>
+        <p style="margin:8px 0 0;font-size:14px;color:rgba(243,236,217,0.75);">Menu lengkap juga tersedia untuk diantar ke rumah Anda.</p>
+      </div>
+      <div class="delivery-row">
+        <a class="delivery-btn" href="https://gofood.co.id/en/jakarta/restaurant/three-uncles-bsd-city-a9058fe5-bb28-4d3f-a63b-e0da91ccd3f3" target="_blank" rel="noopener">🟢 Pesan di GoFood</a>
+        <a class="delivery-btn" href="#" target="_blank" rel="noopener">🟩 Pesan di GrabFood</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="perf on-paper"></div>
+
+<section class="gallery pad" id="suasana">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Suasana</span>
+      <h2>Kopitiam biru-putih,<br>ramai &amp; hangat.</h2>
+      <p>Meja kayu bergambar ilustrasi jajanan kaki lima Hong Kong, lampu gantung hangat, dan area parkir luas — cocok untuk makan keluarga maupun kumpul teman.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal-item g1" data-label="Area makan utama" style="background-image:url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=80');"></div>
+      <div class="gal-item" data-label="Meja bertema HK" style="background-image:url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80');"></div>
+      <div class="gal-item" data-label="Dim sum segar" style="background-image:url('https://images.unsplash.com/photo-1496412705862-e0088f16f791?w=600&q=80');"></div>
+      <div class="gal-item g4" data-label="Area outdoor" style="background-image:url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=80&sat=-30');"></div>
+      <div class="gal-item" data-label="Teh yang terus diisi" style="background-image:url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80');"></div>
+      <div class="gal-item" data-label="Dapur terbuka" style="background-image:url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80');"></div>
+    </div>
+  </div>
+</section>
+
+<section class="testi pad" id="testimoni">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Testimoni</span>
+      <h2>Kata mereka yang<br>sudah datang.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <span class="quote-mark brush">“</span>
+        <p>Kami tidak reservasi dan area dalam penuh — manajer justru menawarkan meja yang baru selesai daripada memberikannya ke antrian lain. Servis bintang lima yang tak terduga, dan semua hidangan datang cepat serta enak.</p>
+        <div class="testi-foot"><span class="testi-name">Pengunjung Keluarga</span><span class="stars">★★★★★</span></div>
+        <span class="testi-src">via WanderBoat · 9.9/10</span>
+      </div>
+      <div class="testi-card reveal">
+        <span class="quote-mark brush">“</span>
+        <p>Suka banget dim sum-nya, terutama siomay — masih hangat, pao-nya juga enak. Ada menu mie dan nasi juga buat yang mau makan berat. Pelayanan ramah, cepat, dan suasana nyaman untuk makan sekeluarga.</p>
+        <div class="testi-foot"><span class="testi-name">Pengunjung Horego</span><span class="stars">★★★★★</span></div>
+        <span class="testi-src">via Horego</span>
+      </div>
+      <div class="testi-card reveal">
+        <span class="quote-mark brush">“</span>
+        <p>Mie chasiu-nya related banget sama comfort food rumahan, xiaolongbao-nya juicy. Pilihan menunya banyak — ada dimsum, lauk buat makan tengah, sampai personal menu. Tidak terlalu ramai jadi bisa santai ngobrol.</p>
+        <div class="testi-foot"><span class="testi-name">Pengunjung Google Maps</span><span class="stars">★★★★★</span></div>
+        <span class="testi-src">Rating 4.5/5 · 550+ ulasan</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="perf on-jade"></div>
+
+<section class="reserve pad" id="reservasi">
+  <div class="wrap reserve-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--gold);">Reservasi</span>
+      <h2>Amankan meja<br>sebelum penuh.</h2>
+      <p class="lead">Three Uncles BSD sering ramai saat jam makan siang &amp; malam. Reservasi lewat WhatsApp membantu tim kami menyiapkan meja lebih cepat.</p>
+      <ul class="reserve-points">
+        <li><span class="num">01</span>Isi form atau kirim pesan WhatsApp langsung.</li>
+        <li><span class="num">02</span>Tim kami konfirmasi meja dalam beberapa menit.</li>
+        <li><span class="num">03</span>Datang tepat waktu — meja ditahan 15 menit.</li>
+      </ul>
+    </div>
+    <div class="reserve-ticket reveal">
+      <h3>Form Reservasi Meja</h3>
+      <div class="field-row">
+        <div class="field"><label>Nama</label><input type="text" id="rNama" placeholder="Nama Anda"></div>
+        <div class="field"><label>Jumlah Tamu</label><input type="number" id="rTamu" placeholder="4" min="1"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Tanggal</label><input type="date" id="rTanggal"></div>
+        <div class="field"><label>Jam</label><input type="time" id="rJam" value="19:00"></div>
+      </div>
+      <div class="field"><label>Catatan (opsional)</label><input type="text" id="rCatatan" placeholder="Mis. area outdoor, kursi bayi"></div>
+      <button class="btn btn-chop" id="waSubmit" type="button">Kirim ke WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<section class="location pad" id="lokasi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Lokasi &amp; Jam Buka</span>
+      <h2>Temukan kami<br>di BSD City.</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="reveal" style="min-height:360px;">
+        <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Three+Uncles+BSD,+Jl.+BSD+Raya+Utama+No.8+Blok+I,+BSD+City,+Kec.+Pagedangan,+Kabupaten+Tangerang,+Banten+15310&output=embed">
+        </iframe>
+      </div>
+      <div class="reveal" style="display:flex;flex-direction:column;gap:24px;">
+        <div class="loc-card">
+          <h3>Jam Operasional</h3>
+          <table class="hours-table" id="hoursTable">
+            <tr data-days="1,2,3,4,5"><td>Senin – Jumat</td><td>10:30 – 21:30</td></tr>
+            <tr data-days="6,0"><td>Sabtu – Minggu</td><td>08:00 – 21:30</td></tr>
+          </table>
+          <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Memeriksa jam buka…</span></span>
+        </div>
+        <div class="loc-card">
+          <h3>Kontak &amp; Alamat</h3>
+          <ul class="contact-list">
+            <li>📍 Jl. BSD Raya Utama No.8 Blok I, BSD City, Kec. Pagedangan, Kab. Tangerang, Banten 15310</li>
+            <li>💬 <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">+62 812-3456-7890 (WhatsApp)</a></li>
+            <li>📷 <a href="https://www.instagram.com/threeuncles.id" target="_blank" rel="noopener">@threeuncles.id</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <a href="#top" class="logo">
+      <span class="stamp">叔</span>
+      <span class="logo-text"><b>THREE UNCLES</b><span>BSD CITY · HK KITCHEN</span></span>
+    </a>
+    <span>© 2026 Three Uncles BSD. Halal, ramah keluarga.</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6281234567890?text=Halo%20Three%20Uncles%20BSD%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.8 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 8.9-8.9c0-2.4-1-4.6-2.6-6.3zm-5.6 13a7.3 7.3 0 0 1-3.8-1l-.3-.2-2.3.7.7-2.2-.2-.3a7.4 7.4 0 1 1 13.7-4c0 4.1-3.3 7.4-7.4 7.4zm4-5.5c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.9-.1.1-.3.1-.5 0-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.1 1.6 2.5 3.9 3.5.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/></svg>
+</a>
+
+<script>
+  // header shadow on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // mobile nav
+  const navLinks = document.getElementById('navLinks');
+  document.getElementById('menuToggle').addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // fade in on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
+  }, { threshold: 0.14 });
+  revealEls.forEach(el => io.observe(el));
+
+  // menu tabs
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      document.querySelectorAll('.menu-cat').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+      document.querySelectorAll('.menu-cat.active .dish-card').forEach((el,i)=>{
+        el.style.animation='none'; void el.offsetWidth;
+        el.style.animation = `fadeUp .5s ease ${i*0.05}s both`;
+      });
+    });
+  });
+
+  // open/closed status
+  function updateStatus(){
+    const now = new Date();
+    const day = now.getDay(); // 0 sun .. 6 sat
+    const mins = now.getHours()*60 + now.getMinutes();
+    const isWeekend = (day === 0 || day === 6);
+    const openMin = isWeekend ? 8*60 : 10*60+30;
+    const closeMin = 21*60+30;
+    const pill = document.getElementById('statusPill');
+    const text = document.getElementById('statusText');
+    if (mins >= openMin && mins < closeMin) {
+      pill.classList.add('open'); pill.classList.remove('closed');
+      text.textContent = `Buka sekarang · tutup ${String(Math.floor(closeMin/60)).padStart(2,'0')}:${String(closeMin%60).padStart(2,'0')}`;
+    } else {
+      pill.classList.add('closed'); pill.classList.remove('open');
+      const oh = String(Math.floor(openMin/60)).padStart(2,'0'), om = String(openMin%60).padStart(2,'0');
+      text.textContent = mins < openMin ? `Tutup · buka ${oh}:${om} hari ini` : 'Tutup · buka besok';
+    }
+  }
+  updateStatus();
+
+  // reservation -> whatsapp
+  document.getElementById('waSubmit').addEventListener('click', () => {
+    const nama = document.getElementById('rNama').value || '-';
+    const tamu = document.getElementById('rTamu').value || '-';
+    const tanggal = document.getElementById('rTanggal').value || '-';
+    const jam = document.getElementById('rJam').value || '-';
+    const catatan = document.getElementById('rCatatan').value || '-';
+    const msg = `Halo Three Uncles BSD, saya ingin reservasi meja:\n\nNama: ${nama}\nJumlah tamu: ${tamu}\nTanggal: ${tanggal}\nJam: ${jam}\nCatatan: ${catatan}`;
+    window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+</script>
+<style>
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</body>
+</html>
